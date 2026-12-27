@@ -19,8 +19,17 @@ header p { font-size:1.2rem; max-width:640px; margin:0; }
 h2 { font-size:1.6rem; line-height:1.25; margin:56px 0 12px; }
 p, li { max-width:680px; }
 .tool { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:36px; background:var(--wash); border-radius:12px; padding:28px; }
-label { display:block; margin-bottom:18px; font-weight:600; }
-label output { float:inline-end; color:var(--blue); font-variant-numeric:tabular-nums; }
+.field { display:grid; grid-template-columns:1fr 7.5rem; gap:2px 12px; align-items:center; margin-bottom:14px; }
+.field label { font-weight:600; }
+.field input[type=range], .hint { grid-column:1 / -1; }
+.hint { margin:0; font-size:.85rem; color:var(--muted); }
+input[type=number] { font:inherit; width:100%; padding:5px 8px; border:1px solid #8a8a8a; border-radius:6px; background:#fff; color:var(--ink); }
+input[type=number]:invalid { border:2px solid #b42318; } .hint.bad { color:#b42318; font-weight:600; }
+.warn { border-inline-start:5px solid #b42318; background:#fdecea; padding:10px 14px; margin:0 0 16px; }
+.compare { margin:16px 0; padding-top:12px; border-top:2px solid var(--line); } .compare h3 { margin:0 0 4px; font-size:1.1rem; } .compare p { margin:0 0 6px; }
+.long { display:block; color:#b42318; font-size:.8rem; font-weight:600; }
+.compare .why { margin-top:12px; padding:10px 14px; background:#fff; border-inline-start:5px solid var(--blue); }
+.warn[hidden] { display:none; }
 input[type=range] { display:block; width:100%; height:28px; accent-color:var(--blue); }
 button { font:inherit; padding:8px 16px; border:1px solid #8a8a8a; border-radius:8px; background:#fff; cursor:pointer; }
 :focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
@@ -30,7 +39,7 @@ table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums;
 th { font-size:.85rem; color:var(--muted); text-align:start; font-weight:600; }
 th, td { padding-block:7px; padding-inline:0 8px; border-bottom:1px solid var(--line); }
 .best td { font-weight:700; }
-.barcell { width:42%; }
+.barcell { width:30%; }
 .bar { display:flex; gap:2px; height:16px; }
 .bar i { display:block; height:100%; }
 .a { background:var(--blue); } .b { background:var(--orange); }
@@ -42,6 +51,7 @@ figure { margin:28px 0; } img { width:100%; max-width:720px; height:auto; displa
 iframe { display:block; width:100%; max-width:720px; aspect-ratio:16/9; border:0; }
 footer { color:var(--muted); padding-top:24px; padding-bottom:48px; font-size:.92rem; }
 @media (max-width:720px) { .tool { grid-template-columns:minmax(0,1fr); padding:18px; } }
+@media (max-width:520px) { .barcell, #split-key { display:none; } }
 </style>
 </head>
 <body>
@@ -54,19 +64,33 @@ footer { color:var(--muted); padding-top:24px; padding-bottom:48px; font-size:.9
 <h2 data-ar="جرّبه بأرقامك">Try it with your own numbers</h2>
 <div class="tool">
 <form id="form">
-<label><span data-ar="عدد السيارات يوميًا">Cars per day</span> <output id="demand-out"></output><input type="range" id="demand" min="20" max="140" step="5" value="80"></label>
-<label><span data-ar="متوسط مدة الشحن">Average session</span> <output id="session-out"></output><input type="range" id="session" min="16" max="60" step="2" value="32"></label>
-<label><span data-ar="قيمة ساعة الانتظار">Value of an hour of waiting</span> <output id="value-out"></output><input type="range" id="value" min="5" max="60" step="0.05" value="27.15"></label>
-<label><span data-ar="تكلفة تركيب الشاحن الواحد">Installed cost per charger</span> <output id="capex-out"></output><input type="range" id="capex" min="40000" max="200000" step="5000" value="100000"></label>
+<div class="field"><label for="demand" id="demand-name" data-ar="عدد السيارات يوميًا">Cars per day</label>
+<input type="number" id="demand" value="80" min="20" max="140" step="any" required aria-describedby="demand-hint">
+<input type="range" id="demand-slider" aria-labelledby="demand-name" min="20" max="140" step="1">
+<p class="hint" id="demand-hint"></p></div>
+<div class="field"><label for="session" id="session-name" data-ar="متوسط مدة الشحن (دقيقة)">Average session (min)</label>
+<input type="number" id="session" value="32" min="16" max="60" step="any" required aria-describedby="session-hint">
+<input type="range" id="session-slider" aria-labelledby="session-name" min="16" max="60" step="1">
+<p class="hint" id="session-hint"></p></div>
+<div class="field"><label for="value" id="value-name" data-ar="قيمة ساعة الانتظار (دولار)">Value of an hour of waiting ($)</label>
+<input type="number" id="value" value="27.15" min="5" max="60" step="any" required aria-describedby="value-hint">
+<input type="range" id="value-slider" aria-labelledby="value-name" min="5" max="60" step="0.05">
+<p class="hint" id="value-hint"></p></div>
+<div class="field"><label for="capex" id="capex-name" data-ar="تكلفة تركيب الشاحن الواحد (دولار)">Installed cost per charger ($)</label>
+<input type="number" id="capex" value="100000" min="40000" max="200000" step="any" required aria-describedby="capex-hint">
+<input type="range" id="capex-slider" aria-labelledby="capex-name" min="40000" max="200000" step="1000">
+<p class="hint" id="capex-hint"></p></div>
 <button type="reset" data-ar="العودة إلى مثالنا">Reset to our example</button>
 </form>
 <div>
-<div aria-live="polite"><p class="answer" id="answer">…</p><p class="detail" id="detail"></p></div>
-<table><thead><tr><th data-ar="الشواحن">Chargers</th><th data-ar="متوسط الانتظار">Average wait</th><th data-ar="التكلفة/يوم">Cost/day</th><th class="barcell" data-ar="توزيع التكلفة">Cost split</th></tr></thead><tbody id="rows"></tbody></table>
-<p class="key"><i class="a"></i><span data-ar="الشواحن">Chargers</span><i class="b"></i><span data-ar="وقت انتظار السائقين">Drivers' waiting time</span></p>
+<div aria-live="polite"><p class="answer" id="answer">…</p><p class="detail" id="detail"></p><p class="warn" id="warn" hidden></p></div>
+<table><thead><tr><th data-ar="الشواحن">Chargers</th><th data-ar="متوسط الانتظار">Average wait</th><th data-ar="95% ينتظرون أقل من">95% wait less than</th><th data-ar="التكلفة/يوم">Cost/day</th><th class="barcell" data-ar="توزيع التكلفة">Cost split</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="key" id="split-key"><i class="a"></i><span data-ar="الشواحن">Chargers</span><i class="b"></i><span data-ar="وقت انتظار السائقين">Drivers' waiting time</span></p>
+<div class="compare"><h3 id="cmp-title"></h3><p id="cmp-now"></p><p id="cmp-more"></p>
+<p class="why" data-ar="<strong>لماذا يرجّح عنوان الصفحة سبعة؟</strong> في مثالنا (80 سيارة يوميًا)، ستة شواحن هي الأرخص إذا تحققت التوقعات. أما السبعة فتمنحك هامشًا إذا جاء الطلب أعلى، مقابل 17 دولارًا إضافية يوميًا."><strong>Why does the page title favour seven?</strong> In our example (80 cars a day), six is cheapest if the forecast holds. Seven gives you a margin if demand turns out higher, for $17 more a day.</p></div>
 </div>
 </div>
-<p class="key" data-ar="تعمل الحاسبة داخل متصفحك. تفترض نمط الوصول اليومي لدينا (ذروة أول المساء)، وصيانة بقيمة 3,000 دولار لكل شاحن سنويًا، وعمرًا قدره 10 سنوات، ومعدل خصم 5%.">Runs in your browser. Assumes our daily arrival pattern (early-evening peak), $3,000 upkeep per charger per year, a 10-year life and a 5% discount rate.</p>
+<p class="key" data-ar="تعمل الحاسبة داخل متصفحك. نمط وصول السيارات خلال اليوم ثابت في النموذج (ذروة أول المساء) ولا يتغير مع مدخلاتك. وتفترض أيضًا صيانة بقيمة 3,000 دولار لكل شاحن سنويًا، وعمرًا قدره 10 سنوات، ومعدل خصم 5%. <strong>النتيجة تقدير أولي، وليست قرار تركيب نهائيًا.</strong> <a href='https://github.com/sabrydevops/ev-charger-sizing#readme'>المنهجية</a> · <a href='https://github.com/sabrydevops/ev-charger-sizing/blob/main/ev_chargers.py'>الكود</a>">Runs in your browser. The pattern of arrivals through the day is fixed (early-evening peak) and does not change with your inputs. Also assumes $3,000 upkeep per charger per year, a 10-year life and a 5% discount rate. <strong>Treat the result as a first estimate, not a final installation decision.</strong> <a href="https://github.com/sabrydevops/ev-charger-sizing#readme">Method</a> · <a href="https://github.com/sabrydevops/ev-charger-sizing/blob/main/ev_chargers.py">Code</a></p>
 
 <h2 data-ar="شاهد الملخص في 84 ثانية (بالإنجليزية)">Watch the 84-second summary</h2>
 <iframe src="https://www.youtube-nocookie.com/embed/gDE2nCkF3-w" title="Demo video: Seven Chargers, Not Six" loading="lazy" allowfullscreen></iframe>
@@ -96,7 +120,7 @@ footer { color:var(--muted); padding-top:24px; padding-bottom:48px; font-size:.9
 <h2 data-ar="حدود النموذج">Limits</h2>
 <p data-ar="الطلب ونمطه اليومي ومدة الشحن وتكلفة الشواحن أرقام توضيحية، وليست بيانات من موقع حقيقي. ولا يغادر السائقون الطابور في النموذج، ما يبالغ على الأرجح في تكلفة تركيب عدد أقل من اللازم. استخدم بيانات محلية قبل اتخاذ قرار فعلي.">Demand, its daily pattern, session length and charger costs are illustrative, not data from a real site. Drivers in the model never give up and leave, which probably overstates the cost of building too few. Use local data before making a real decision.</p>
 </main>
-<footer data-ar="أُعدّ لمسابقة Global Mathematical Modeling &amp; Innovation Challenge بمساعدة الذكاء الاصطناعي (Claude). المنهجية الكاملة وكود Python متاحان في مستودع المشروع.">Built for the Global Mathematical Modeling &amp; Innovation Challenge, with AI assistance (Claude). The full method and Python code are in the project repository.</footer>
+<footer data-ar="أُعدّ لمسابقة Global Mathematical Modeling &amp; Innovation Challenge بمساعدة الذكاء الاصطناعي (Claude). <a href='https://github.com/sabrydevops/ev-charger-sizing'>المنهجية الكاملة وكود Python على GitHub</a>.">Built for the Global Mathematical Modeling &amp; Innovation Challenge, with AI assistance (Claude). <a href="https://github.com/sabrydevops/ev-charger-sizing">Full method and Python code on GitHub</a>.</footer>
 <script>
 // Same M(t)/M/c model as ev_chargers.py
 const RAW = [.5,.3,.2,.2,.3,.6,1.5,2.5,3.5,4,4.5,5.5,6.5,6.5,6,6.5,7.5,8.5,8.5,7.5,6,4.5,2.5,1.5];
@@ -107,9 +131,24 @@ function chargerCost(capex) {
   return (capex * .05 / (1 - 1.05 ** -10) + 3000) / 365;
 }
 
-// Driver-hours spent waiting per day; Infinity when the site is overloaded.
-function waitHours(demand, service, c) {
-  if (demand * service / 24 / c >= .92) return Infinity;
+// Wait (hours) that 95% of cars stay under. seen[n] = chance an arriving car finds n cars.
+// It then waits for n-c+1 departures at total rate c*mu (first come, first served).
+function p95Wait(seen, c, mu) {
+  const over = x => {
+    let term = Math.exp(-c * mu * x), cdf = 0, p = 0;
+    for (let n = c, j = 0; n < seen.length; n++) { cdf += term; term *= c * mu * x / ++j; p += seen[n] * cdf; }
+    return p;
+  };
+  if (over(0) <= .05) return 0;
+  let lo = 0, hi = 1;
+  while (over(hi) > .05) hi *= 2;
+  for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (over(mid) > .05) lo = mid; else hi = mid; }
+  return hi;
+}
+
+// Driver-hours waiting per day and 95th-percentile wait; Infinity when overloaded.
+function waits(demand, service, c) {
+  if (demand * service / 24 / c >= .92) return { hours: Infinity, p95: Infinity };
   const N = 300, mu = 1 / service;
   // Step small enough for Runge-Kutta to stay stable.
   const steps = Math.max(30, Math.ceil(demand * PEAK + c * mu)), h = 1 / steps;
@@ -127,9 +166,12 @@ function waitHours(demand, service, c) {
   const queue = () => { let q = 0; for (let n = c + 1; n <= N; n++) q += (n - c) * P[n]; return q; };
   for (let day = 0; day < 90; day++) {
     let total = 0;
+    const seen = new Float64Array(N + 1);
+    const see = w => { for (let n = 0; n <= N; n++) seen[n] += w * P[n]; };
     for (const share of SHAPE) {
       const lam = demand * share;
       let before = queue();
+      see(share * h / 2);
       for (let s = 0; s < steps; s++) {
         deriv(P, lam, k[0]);
         for (let j = 1; j < 4; j++) {
@@ -141,59 +183,93 @@ function waitHours(demand, service, c) {
         const after = queue();
         total += h * (before + after) / 2;
         before = after;
+        see(share * h);
       }
+      see(-share * h / 2);
     }
-    if (Math.abs(total - prev) <= 1e-5 * Math.max(total, 1e-3)) return total;
+    if (Math.abs(total - prev) <= 1e-5 * Math.max(total, 1e-3) || day === 89) return { hours: total, p95: p95Wait(seen, c, mu) };
     prev = total;
   }
-  return prev;
 }
 
 // Total cost falls then rises with c, so walk downhill from a sensible start.
 function solveSite(demand, service, value, capex) {
   const F = chargerCost(capex), seen = {};
   const at = c => seen[c] ??= (() => {
-    const W = c < 1 ? Infinity : waitHours(demand, service, c);
-    return { c, wait: 60 * W / demand, chargers: F * c, waiting: value * W, cost: F * c + value * W };
+    const { hours: W, p95 } = c < 1 ? { hours: Infinity, p95: Infinity } : waits(demand, service, c);
+    return { c, wait: 60 * W / demand, p95: 60 * p95, chargers: F * c, waiting: value * W, cost: F * c + value * W };
   })();
   let c = Math.ceil(demand * service * PEAK) + 2;
   while (at(c + 1).cost < at(c).cost) c++;
   while (at(c - 1).cost < at(c).cost) c--;
   const rows = [];
   for (let x = Math.max(1, c - 1); x <= c + 3; x++) rows.push(at(x));
-  return { best: c, rows };
+  // Fewest chargers that avoid long waits.
+  let ok = c;
+  while (isLong(at(ok))) ok++;
+  return { best: c, rows, ok, at };
 }
+
+// "Long" is our judgement: over 15 minutes on average, or over an hour for 1 car in 20.
+function isLong(r) { return r.wait > 15 || r.p95 > 60; }
 
 if (typeof document !== "undefined") {
   const $ = id => document.getElementById(id), money = x => "$" + Math.round(x).toLocaleString("en-US");
   const T = {
-    en: { under: "under 1 min", min: " min", hours: " hours", over: "Overloaded: the queue keeps growing",
+    en: { none: "no wait", long: "long wait", under: "under 0.1 min", min: " min", hours: " hours", over: "Overloaded: the queue keeps growing",
+      range: (lo, hi) => `From ${lo} to ${hi}`, bad: (lo, hi) => `Enter a number from ${lo} to ${hi}. The result has not been updated.`,
       answer: c => `${c} charger${c > 1 ? "s cost" : " costs"} least`,
-      detail: (cost, wait) => `${cost} a day, average wait ${wait}. If your forecast is uncertain, consider one more.` },
-    ar: { under: "أقل من دقيقة", min: " دقيقة", hours: " ساعة", over: "حمل زائد: الطابور يستمر في النمو",
+      detail: (cost, wait, p95) => `${cost} a day. Average wait: ${wait}. For 95% of cars: ${p95}${p95 === "no wait" ? "" : " or less"}.`,
+      warn: (wait, p95, ok) => `<strong>Warning: long waits.</strong> The cheapest option means an average wait of ${wait}, and 1 car in 20 waits longer than ${p95}. Many real drivers would leave. To avoid long waits, consider at least <strong>${ok} chargers</strong>.`,
+      title: (a, b) => `${a} or ${b} chargers?`,
+      now: (a, b, d, w1, w2) => `With your numbers, ${b} costs <strong>${d} more a day</strong> than ${a}. Average wait goes from ${w1} to ${w2}.`,
+      more: (a, b, x, y) => `If demand turns out 25% higher, ${a} costs <strong>${x}</strong> a day and ${b} costs <strong>${y}</strong>.`, inf: "too much to calculate (overloaded)" },
+    ar: { none: "لا انتظار", long: "انتظار طويل", under: "أقل من 0.1 دقيقة", min: " دقيقة", hours: " ساعة", over: "حمل زائد: الطابور يستمر في النمو",
+      range: (lo, hi) => `من ${lo} إلى ${hi}`, bad: (lo, hi) => `أدخل رقمًا من ${lo} إلى ${hi}. لم يتم تحديث النتيجة.`,
       answer: c => `عدد الشواحن الأقل تكلفة: ${c}`,
-      detail: (cost, wait) => `${cost} يوميًا، ومتوسط الانتظار ${wait}. إذا كانت توقعاتك غير مؤكدة، ففكّر في إضافة شاحن آخر.` } };
+      detail: (cost, wait, p95) => `${cost} يوميًا. متوسط الانتظار: ${wait}. لدى 95% من السيارات: ${p95}${p95 === "لا انتظار" ? "" : " أو أقل"}.`,
+      warn: (wait, p95, ok) => `<strong>تنبيه: انتظار طويل.</strong> الخيار الأرخص يعني متوسط انتظار ${wait}، وسيارة من كل 20 تنتظر أكثر من ${p95}. في الواقع سيغادر كثير من السائقين. لتجنب الانتظار الطويل، الحد الأدنى المقترح لعدد الشواحن: <strong>${ok}</strong>.`,
+      title: (a, b) => `${a} أم ${b}؟ مقارنة عدد الشواحن`,
+      now: (a, b, d, w1, w2) => `بأرقامك، يكلّف العدد ${b} <strong>${d} إضافية يوميًا</strong> مقارنة بالعدد ${a}. ويتغير متوسط الانتظار من ${w1} إلى ${w2}.`,
+      more: (a, b, x, y) => `إذا زاد الطلب 25% عن المتوقع، تكون التكلفة اليومية <strong>${x}</strong> مع ${a}، و<strong>${y}</strong> مع ${b}.`, inf: "غير محدودة (حمل زائد)" } };
   let t = T.en;
-  const minutes = m => m < 1 ? t.under : m < 90 ? m.toFixed(m < 10 ? 1 : 0) + t.min : (m / 60).toFixed(1) + t.hours;
+  const minutes = m => m === 0 ? t.none : m < .05 ? t.under : m < 90 ? m.toFixed(m < 10 ? 1 : 0) + t.min : (m / 60).toFixed(1) + t.hours;
+  const cost = x => isFinite(x) ? money(x) : t.inf;
+  const FIELDS = ["demand", "session", "value", "capex"];
   let timer;
-  const labels = () => {
-    $("demand-out").value = $("demand").value;
-    $("session-out").value = $("session").value + t.min;
-    $("value-out").value = "$" + (+$("value").value).toFixed(2);
-    $("capex-out").value = money($("capex").value);
-  };
+  // Show each field's limits, or an error; true when every number is usable.
+  const check = () => FIELDS.map(id => {
+    const el = $(id), ok = el.checkValidity(), hint = $(id + "-hint");
+    hint.textContent = t[ok ? "range" : "bad"]((+el.min).toLocaleString("en-US"), (+el.max).toLocaleString("en-US"));
+    hint.className = ok ? "hint" : "hint bad";
+    return ok;
+  }).every(Boolean);
   const update = () => {
-    const { best, rows } = solveSite(+$("demand").value, $("session").value / 60, +$("value").value, +$("capex").value);
-    const b = rows.find(r => r.c === best), top = Math.max(...rows.filter(r => isFinite(r.cost)).map(r => r.cost));
+    if (!check()) return;
+    const [demand, session, value, capex] = FIELDS.map(id => +$(id).value);
+    const { best, rows, ok, at } = solveSite(demand, session / 60, value, capex);
+    const b = at(best), next = at(best + 1), top = Math.max(...rows.filter(r => isFinite(r.cost)).map(r => r.cost));
     $("answer").textContent = t.answer(best);
-    $("detail").textContent = t.detail(money(b.cost), minutes(b.wait));
+    $("detail").textContent = t.detail(money(b.cost), minutes(b.wait), minutes(b.p95));
+    $("warn").hidden = !isLong(b);
+    $("warn").innerHTML = isLong(b) ? t.warn(minutes(b.wait), minutes(b.p95), ok) : "";
+    const busier = [b, next].map(r => r.chargers + value * waits(1.25 * demand, session / 60, r.c).hours);
+    $("cmp-title").textContent = t.title(best, best + 1);
+    $("cmp-now").innerHTML = t.now(best, best + 1, money(next.cost - b.cost), minutes(b.wait), minutes(next.wait));
+    $("cmp-more").innerHTML = t.more(best, best + 1, ...busier.map(cost));
     $("rows").innerHTML = rows.map(r => `<tr class="${r.c === best ? "best" : ""}"><td>${r.c}</td>` + (isFinite(r.cost)
-      ? `<td>${minutes(r.wait)}</td><td>${money(r.cost)}</td><td class="barcell"><div class="bar"><i class="a" style="width:${98 * r.chargers / top}%"></i><i class="b" style="width:${98 * r.waiting / top}%"></i></div></td>`
-      : `<td colspan="3">${t.over}</td>`) + "</tr>").join("");
+      ? `<td>${minutes(r.wait)}${isLong(r) ? `<span class="long">⚠ ${t.long}</span>` : ""}</td><td>${minutes(r.p95)}</td><td>${money(r.cost)}</td><td class="barcell"><div class="bar"><i class="a" style="width:${98 * r.chargers / top}%"></i><i class="b" style="width:${98 * r.waiting / top}%"></i></div></td>`
+      : `<td colspan="4">${t.over}</td>`) + "</tr>").join("");
   };
-  const changed = () => { labels(); clearTimeout(timer); timer = setTimeout(update, 150); };
-  $("form").addEventListener("input", changed);
-  $("form").addEventListener("reset", () => setTimeout(changed));
+  const sliders = () => FIELDS.forEach(id => { if ($(id).checkValidity()) $(id + "-slider").value = $(id).value; });
+  const changed = () => { check(); clearTimeout(timer); timer = setTimeout(update, 150); };
+  $("form").addEventListener("input", e => {
+    if (e.target.type === "range") $(e.target.id.replace("-slider", "")).value = e.target.value;
+    else sliders();
+    changed();
+  });
+  $("form").addEventListener("submit", e => e.preventDefault());
+  $("form").addEventListener("reset", () => setTimeout(() => { sliders(); changed(); }));
   // Language: #ar in the address opens the Arabic version.
   const texts = [...document.querySelectorAll("[data-ar]")].map(el => ({ el, en: el.innerHTML, ar: el.dataset.ar }));
   const setLanguage = () => {
@@ -204,7 +280,8 @@ if (typeof document !== "undefined") {
     for (const x of texts) x.el.innerHTML = x[lang];
     $("lang").textContent = lang === "ar" ? "English" : "العربية";
     $("lang").lang = lang === "ar" ? "en" : "ar";
-    labels();
+    sliders();
+    check();
     setTimeout(update);
   };
   $("lang").addEventListener("click", () => { location.hash = location.hash === "#ar" ? "en" : "ar"; });
