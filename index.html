@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven Chargers, Not Six</title>
+<meta name="description" content="How many EV chargers should a public site install? Try the model with your own numbers.">
+<style>
+:root { --ink:#191919; --muted:#5c5c5c; --line:#e0e0e0; --blue:#257de0; --orange:#f47230; --wash:#f3f7fc; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:#fff; font:17px/1.6 system-ui,sans-serif; }
+main, header > div, footer { max-width:960px; margin:0 auto; padding:0 20px; }
+header { background:#0e3d7e; color:#fff; padding:56px 0 48px; }
+h1 { font-size:clamp(2rem,6vw,3.4rem); line-height:1.1; margin:0 0 12px; letter-spacing:-.02em; }
+header p { font-size:1.2rem; max-width:640px; margin:0; }
+h2 { font-size:1.6rem; line-height:1.25; margin:56px 0 12px; }
+p, li { max-width:680px; }
+.tool { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:36px; background:var(--wash); border-radius:12px; padding:28px; }
+label { display:block; margin-bottom:18px; font-weight:600; }
+label output { float:right; color:var(--blue); font-variant-numeric:tabular-nums; }
+input[type=range] { display:block; width:100%; height:28px; accent-color:var(--blue); }
+button { font:inherit; padding:8px 16px; border:1px solid #8a8a8a; border-radius:8px; background:#fff; cursor:pointer; }
+:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
+.answer { margin:0; font-size:1.7rem; font-weight:700; line-height:1.25; }
+.detail { color:var(--muted); margin:4px 0 16px; }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+th { font-size:.85rem; color:var(--muted); text-align:left; font-weight:600; }
+th, td { padding:7px 8px 7px 0; border-bottom:1px solid var(--line); }
+.best td { font-weight:700; }
+.barcell { width:42%; }
+.bar { display:flex; gap:2px; height:16px; }
+.bar i { display:block; height:100%; }
+.a { background:var(--blue); } .b { background:var(--orange); }
+.key { font-size:.88rem; color:var(--muted); }
+.key i { display:inline-block; width:11px; height:11px; margin:0 5px 0 0; }
+.key i + i, .key span + i { margin-left:14px; }
+figure { margin:28px 0; } img { width:100%; max-width:720px; height:auto; display:block; }
+.scroll { overflow-x:auto; }
+footer { color:var(--muted); padding-top:24px; padding-bottom:48px; font-size:.92rem; }
+@media (max-width:720px) { .tool { grid-template-columns:minmax(0,1fr); padding:18px; } }
+</style>
+</head>
+<body>
+<header><div>
+<h1>Seven chargers, not six</h1>
+<p>How many EV chargers should a public site install? Too few wastes drivers' time. Too many wastes money. This model finds the balance.</p>
+</div></header>
+<main>
+<h2>Try it with your own numbers</h2>
+<div class="tool">
+<form id="form">
+<label>Cars per day <output id="demand-out"></output><input type="range" id="demand" min="20" max="140" step="5" value="80"></label>
+<label>Average session <output id="session-out"></output><input type="range" id="session" min="16" max="60" step="2" value="32"></label>
+<label>Value of an hour of waiting <output id="value-out"></output><input type="range" id="value" min="5" max="60" step="0.05" value="27.15"></label>
+<label>Installed cost per charger <output id="capex-out"></output><input type="range" id="capex" min="40000" max="200000" step="5000" value="100000"></label>
+<button type="reset">Reset to our example</button>
+</form>
+<div>
+<div aria-live="polite"><p class="answer" id="answer">Calculating…</p><p class="detail" id="detail"></p></div>
+<table><thead><tr><th>Chargers</th><th>Average wait</th><th>Cost/day</th><th class="barcell">Cost split</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="key"><i class="a"></i><span>Chargers</span><i class="b"></i><span>Drivers' waiting time</span></p>
+</div>
+</div>
+<p class="key">Runs in your browser. Assumes our daily arrival pattern (early-evening peak), $3,000 upkeep per charger per year, a 10-year life and a 5% discount rate.</p>
+
+<h2>Six is cheapest. Seven is safer.</h2>
+<p>For an example site with 80 cars a day, six chargers cost least if every input is right. But forecasts are uncertain, and building too few costs far more than building one too many.</p>
+<p>Across 5,000 scenarios, seven chargers had the lowest average penalty for being wrong: <strong>$57 a day, against $129 for six</strong>.</p>
+<figure><img src="figures/1_cost.png" alt="Bar chart of daily cost: 4 chargers $621, 5 $345, 6 $301, 7 $318, 8 $353, 9 $394." loading="lazy"></figure>
+
+<h2>Planning for the average fails</h2>
+<p>Average demand would suggest two chargers, with waits of nearly four hours. Drivers don't arrive evenly, and queues form in the early evening.</p>
+<figure><img src="figures/2_queue_by_hour.png" alt="Line chart of cars waiting by hour for 5, 6 and 7 chargers. All peak between 18:00 and 20:00." loading="lazy"></figure>
+
+<h2>How we tested it</h2>
+<ul>
+<li>With steady demand, the solver matches the exact Erlang C queueing formula to within 0.00003%.</li>
+<li>A separate car-by-car simulation of 4,000 days agrees within its 95% confidence interval at all five sizes tested.</li>
+<li>Six stays cheapest in our example when charging sessions vary less than the model assumes.</li>
+</ul>
+<figure><img src="figures/3_validation.png" alt="Waiting time from the solver and the simulation for 4 to 8 chargers. The points lie on the line." loading="lazy"></figure>
+
+<h2>What changes the answer</h2>
+<p>Demand and session length matter most: each moves the best number between four and eight. Doubling the installed cost leaves it at six.</p>
+<figure><img src="figures/4_decision_map.png" alt="Grid of the best number of chargers, from 3 at 40 cars a day to 10 at 140 cars a day." loading="lazy"></figure>
+
+<h2>Limits</h2>
+<p>Demand, its daily pattern, session length and charger costs are illustrative, not data from a real site. Drivers in the model never give up and leave, which probably overstates the cost of building too few. Use local data before making a real decision.</p>
+</main>
+<footer>Built for the Global Mathematical Modeling &amp; Innovation Challenge, with AI assistance (Claude). The full method and Python code are in the project repository.</footer>
+<script>
+// Same M(t)/M/c model as ev_chargers.py
+const RAW = [.5,.3,.2,.2,.3,.6,1.5,2.5,3.5,4,4.5,5.5,6.5,6.5,6,6.5,7.5,8.5,8.5,7.5,6,4.5,2.5,1.5];
+const SHAPE = RAW.map(x => x / RAW.reduce((a, b) => a + b));
+const PEAK = Math.max(...SHAPE);
+
+function chargerCost(capex) {
+  return (capex * .05 / (1 - 1.05 ** -10) + 3000) / 365;
+}
+
+// Driver-hours spent waiting per day; Infinity when the site is overloaded.
+function waitHours(demand, service, c) {
+  if (demand * service / 24 / c >= .92) return Infinity;
+  const N = 300, mu = 1 / service;
+  // Step small enough for Runge-Kutta to stay stable.
+  const steps = Math.max(30, Math.ceil(demand * PEAK + c * mu)), h = 1 / steps;
+  let P = new Float64Array(N + 1), prev = Infinity;
+  P[0] = 1;
+  const k = [0, 1, 2, 3].map(() => new Float64Array(N + 1)), tmp = new Float64Array(N + 1);
+  const deriv = (p, lam, d) => {
+    let inflow = 0;
+    for (let n = 0; n <= N; n++) {
+      const flow = n < N ? Math.min(n + 1, c) * mu * p[n + 1] - lam * p[n] : 0;
+      d[n] = flow - inflow;
+      inflow = flow;
+    }
+  };
+  const queue = () => { let q = 0; for (let n = c + 1; n <= N; n++) q += (n - c) * P[n]; return q; };
+  for (let day = 0; day < 90; day++) {
+    let total = 0;
+    for (const share of SHAPE) {
+      const lam = demand * share;
+      let before = queue();
+      for (let s = 0; s < steps; s++) {
+        deriv(P, lam, k[0]);
+        for (let j = 1; j < 4; j++) {
+          const f = j < 3 ? h / 2 : h;
+          for (let n = 0; n <= N; n++) tmp[n] = P[n] + f * k[j - 1][n];
+          deriv(tmp, lam, k[j]);
+        }
+        for (let n = 0; n <= N; n++) P[n] += h / 6 * (k[0][n] + 2 * k[1][n] + 2 * k[2][n] + k[3][n]);
+        const after = queue();
+        total += h * (before + after) / 2;
+        before = after;
+      }
+    }
+    if (Math.abs(total - prev) <= 1e-5 * Math.max(total, 1e-3)) return total;
+    prev = total;
+  }
+  return prev;
+}
+
+// Total cost falls then rises with c, so walk downhill from a sensible start.
+function solveSite(demand, service, value, capex) {
+  const F = chargerCost(capex), seen = {};
+  const at = c => seen[c] ??= (() => {
+    const W = c < 1 ? Infinity : waitHours(demand, service, c);
+    return { c, wait: 60 * W / demand, chargers: F * c, waiting: value * W, cost: F * c + value * W };
+  })();
+  let c = Math.ceil(demand * service * PEAK) + 2;
+  while (at(c + 1).cost < at(c).cost) c++;
+  while (at(c - 1).cost < at(c).cost) c--;
+  const rows = [];
+  for (let x = Math.max(1, c - 1); x <= c + 3; x++) rows.push(at(x));
+  return { best: c, rows };
+}
+
+if (typeof document !== "undefined") {
+  const $ = id => document.getElementById(id), money = x => "$" + Math.round(x).toLocaleString("en-US");
+  const minutes = m => m < 1 ? "under 1 min" : m < 90 ? m.toFixed(m < 10 ? 1 : 0) + " min" : (m / 60).toFixed(1) + " hours";
+  let timer;
+  const labels = () => {
+    $("demand-out").value = $("demand").value;
+    $("session-out").value = $("session").value + " min";
+    $("value-out").value = "$" + (+$("value").value).toFixed(2);
+    $("capex-out").value = money($("capex").value);
+  };
+  const update = () => {
+    const { best, rows } = solveSite(+$("demand").value, $("session").value / 60, +$("value").value, +$("capex").value);
+    const b = rows.find(r => r.c === best), top = Math.max(...rows.filter(r => isFinite(r.cost)).map(r => r.cost));
+    $("answer").textContent = `${best} charger${best > 1 ? "s" : ""} cost${best > 1 ? "" : "s"} least`;
+    $("detail").textContent = `${money(b.cost)} a day, average wait ${minutes(b.wait)}. If your forecast is uncertain, consider one more.`;
+    $("rows").innerHTML = rows.map(r => `<tr class="${r.c === best ? "best" : ""}"><td>${r.c}</td>` + (isFinite(r.cost)
+      ? `<td>${minutes(r.wait)}</td><td>${money(r.cost)}</td><td class="barcell"><div class="bar"><i class="a" style="width:${98 * r.chargers / top}%"></i><i class="b" style="width:${98 * r.waiting / top}%"></i></div></td>`
+      : `<td colspan="3">Overloaded: the queue keeps growing</td>`) + "</tr>").join("");
+  };
+  const changed = () => { labels(); clearTimeout(timer); timer = setTimeout(update, 150); };
+  $("form").addEventListener("input", changed);
+  $("form").addEventListener("reset", () => setTimeout(changed));
+  labels();
+  setTimeout(update);
+}
+</script>
+</body>
+</html>

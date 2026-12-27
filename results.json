@@ -1,0 +1,424 @@
+{
+ "solver_vs_erlang_c_max_rel_error": 2.4896206696212175e-07,
+ "charger_cost_per_day": 43.69988355217989,
+ "average_load": 1.7777777777777777,
+ "peak_load": 3.793584379358438,
+ "base": [
+  {
+   "c": 2,
+   "wait_hours_per_day": 315.01778430176626,
+   "mean_wait_min": 236.2633382263247,
+   "p_wait": 0.9137265490589023,
+   "cost_per_day": 8640.132610897313
+  },
+  {
+   "c": 3,
+   "wait_hours_per_day": 63.74280323745699,
+   "mean_wait_min": 47.80710242809274,
+   "p_wait": 0.667234636034254,
+   "cost_per_day": 1861.7167585534967
+  },
+  {
+   "c": 4,
+   "wait_hours_per_day": 16.439980997293507,
+   "mean_wait_min": 12.329985747970131,
+   "p_wait": 0.398858939158722,
+   "cost_per_day": 621.1450182852383
+  },
+  {
+   "c": 5,
+   "wait_hours_per_day": 4.666673537508517,
+   "mean_wait_min": 3.500005153131388,
+   "p_wait": 0.2004789289276613,
+   "cost_per_day": 345.1996043042557
+  },
+  {
+   "c": 6,
+   "wait_hours_per_day": 1.4131346066353156,
+   "mean_wait_min": 1.0598509549764867,
+   "p_wait": 0.09022223508385073,
+   "cost_per_day": 300.56590588322814
+  },
+  {
+   "c": 7,
+   "wait_hours_per_day": 0.433188991904808,
+   "mean_wait_min": 0.324891743928606,
+   "p_wait": 0.03709270767389791,
+   "cost_per_day": 317.6602659954748
+  },
+  {
+   "c": 8,
+   "wait_hours_per_day": 0.13011478776301721,
+   "mean_wait_min": 0.09758609082226291,
+   "p_wait": 0.014028208026267351,
+   "cost_per_day": 353.131684905205
+  },
+  {
+   "c": 9,
+   "wait_hours_per_day": 0.03763034893534489,
+   "mean_wait_min": 0.02822276170150867,
+   "p_wait": 0.004900397908169132,
+   "cost_per_day": 394.3206159432136
+  }
+ ],
+ "best": 6,
+ "wait_value_range_for_best": [
+  13.431492439665227,
+  44.59419267282265
+ ],
+ "rules": {
+  "average load, rounded up": {
+   "c": 2,
+   "cost_per_day": 8640.132610897313,
+   "extra_per_year": 3043941.8473301413
+  },
+  "Erlang C at the average rate": {
+   "c": 5,
+   "cost_per_day": 345.1996043042557,
+   "extra_per_year": 16291.29992367505
+  },
+  "Erlang C at the peak rate all day": {
+   "c": 7,
+   "cost_per_day": 317.6602659954748,
+   "extra_per_year": 6239.441440970027
+  }
+ },
+ "simulation": [
+  {
+   "c": 4,
+   "exact": 16.439980997293507,
+   "exponential": {
+    "wait_hours_per_day": 15.981278687125378,
+    "ci95": 0.5280747889845602,
+    "cost_per_day": 608.6912505641735,
+    "p95_wait_min": 63.477033930597806
+   },
+   "lognormal": {
+    "wait_hours_per_day": 12.28496974285813,
+    "ci95": 0.3863390348899218,
+    "cost_per_day": 508.3364627273178,
+    "p95_wait_min": 46.32501582044641
+   }
+  },
+  {
+   "c": 5,
+   "exact": 4.666673537508517,
+   "exponential": {
+    "wait_hours_per_day": 4.827139209036906,
+    "ci95": 0.21414991693592944,
+    "cost_per_day": 349.55624728625145,
+    "p95_wait_min": 24.90633087664173
+   },
+   "lognormal": {
+    "wait_hours_per_day": 3.390460355261612,
+    "ci95": 0.12811122847616485,
+    "cost_per_day": 310.5504164062522,
+    "p95_wait_min": 17.422250951487488
+   }
+  },
+  {
+   "c": 6,
+   "exact": 1.4131346066353156,
+   "exponential": {
+    "wait_hours_per_day": 1.4077841653872771,
+    "ci95": 0.08262821024746327,
+    "cost_per_day": 300.4206414033439,
+    "p95_wait_min": 6.893552600078688
+   },
+   "lognormal": {
+    "wait_hours_per_day": 1.0830423920847914,
+    "ci95": 0.054064641290979897,
+    "cost_per_day": 291.6039022581814,
+    "p95_wait_min": 5.930925948458022
+   }
+  },
+  {
+   "c": 7,
+   "exact": 0.433188991904808,
+   "exponential": {
+    "wait_hours_per_day": 0.44065471295886416,
+    "ci95": 0.03574315859729297,
+    "cost_per_day": 317.8629603220924,
+    "p95_wait_min": 0.0
+   },
+   "lognormal": {
+    "wait_hours_per_day": 0.3242325894595696,
+    "ci95": 0.01861668839170797,
+    "cost_per_day": 314.7020996690866,
+    "p95_wait_min": 0.0
+   }
+  },
+  {
+   "c": 8,
+   "exact": 0.13011478776301721,
+   "exponential": {
+    "wait_hours_per_day": 0.1315509386683576,
+    "ci95": 0.016953452909714818,
+    "cost_per_day": 353.17067640228504,
+    "p95_wait_min": 0.0
+   },
+   "lognormal": {
+    "wait_hours_per_day": 0.10861636429899066,
+    "ci95": 0.011800724590084733,
+    "cost_per_day": 352.54800270815673,
+    "p95_wait_min": 0.0
+   }
+  }
+ ],
+ "one_at_a_time": {
+  "demand 40 / 120 per day": [
+   4,
+   8
+  ],
+  "session 20 / 45 min": [
+   4,
+   8
+  ],
+  "wait value $10 / $55": [
+   5,
+   7
+  ],
+  "installed cost $50k / $200k": [
+   7,
+   6
+  ],
+  "arrivals flat / sharper peak": [
+   5,
+   7
+  ]
+ },
+ "interpolation_max_rel_error": 0.059122968762908346,
+ "monte_carlo": {
+  "2": {
+   "share_optimal": 0.0,
+   "share_overloaded": 0.711,
+   "mean_regret_per_day": null,
+   "p95_regret_per_day": null
+  },
+  "3": {
+   "share_optimal": 0.0014,
+   "share_overloaded": 0.2156,
+   "mean_regret_per_day": null,
+   "p95_regret_per_day": null
+  },
+  "4": {
+   "share_optimal": 0.0802,
+   "share_overloaded": 0.0156,
+   "mean_regret_per_day": null,
+   "p95_regret_per_day": 5923.70320606612
+  },
+  "5": {
+   "share_optimal": 0.2064,
+   "share_overloaded": 0.0,
+   "mean_regret_per_day": 427.57619633042475,
+   "p95_regret_per_day": 2089.367543478868
+  },
+  "6": {
+   "share_optimal": 0.2356,
+   "share_overloaded": 0.0,
+   "mean_regret_per_day": 129.32636651980212,
+   "p95_regret_per_day": 683.1876142957648
+  },
+  "7": {
+   "share_optimal": 0.2262,
+   "share_overloaded": 0.0,
+   "mean_regret_per_day": 56.73470912358507,
+   "p95_regret_per_day": 191.9586081825126
+  },
+  "8": {
+   "share_optimal": 0.1476,
+   "share_overloaded": 0.0,
+   "mean_regret_per_day": 62.62141450320142,
+   "p95_regret_per_day": 172.3102478795556
+  },
+  "9": {
+   "share_optimal": 0.0802,
+   "share_overloaded": 0.0,
+   "mean_regret_per_day": 96.59254593681254,
+   "p95_regret_per_day": 231.47271053647563
+  },
+  "10": {
+   "share_optimal": 0.0214,
+   "share_overloaded": 0.0,
+   "mean_regret_per_day": 140.9490190269901,
+   "p95_regret_per_day": 293.91255476692027
+  }
+ },
+ "regret_8_minus_7": {
+  "mean": 5.88670537961636,
+  "ci95": 2.1737800153008253
+ },
+ "decision_map": {
+  "demand": [
+   40.0,
+   50.0,
+   60.0,
+   70.0,
+   80.0,
+   90.0,
+   100.0,
+   110.0,
+   120.0,
+   130.0,
+   140.0
+  ],
+  "wait_value": [
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60
+  ],
+  "best": [
+   [
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8
+   ],
+   [
+    3,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9
+   ],
+   [
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    9,
+    9
+   ],
+   [
+    4,
+    4,
+    5,
+    5,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9
+   ],
+   [
+    4,
+    4,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9
+   ],
+   [
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    9,
+    9,
+    10
+   ],
+   [
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10
+   ],
+   [
+    4,
+    5,
+    5,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10
+   ],
+   [
+    4,
+    5,
+    5,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10
+   ],
+   [
+    4,
+    5,
+    5,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    10,
+    10
+   ],
+   [
+    4,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    9,
+    9,
+    10,
+    10
+   ]
+  ]
+ }
+}
