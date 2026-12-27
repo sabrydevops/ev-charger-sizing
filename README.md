@@ -1,6 +1,6 @@
 # How many EV chargers should a public site install?
 
-**[Watch the demo video](https://youtu.be/gDE2nCkF3-w)** · **[Try the live calculator](https://sabrydevops.github.io/ev-charger-sizing/)**
+**[Watch the demo video](https://youtu.be/gDE2nCkF3-w)** · **[Try the live calculator](https://sabrydevops.github.io/ev-charger-sizing/)** · **[العربية](#arabic)**
 
 **Answer for our example site (80 cars a day): 6 chargers cost least if the inputs are right. We recommend 7, because the inputs are uncertain and building too few costs far more than building one too many.**
 
@@ -135,3 +135,43 @@ This takes a few minutes. It runs the known-case checks, then writes the results
 2. Delaware DOT, [Road User Cost Values for 2022 to 2026](https://deldot.gov/Publications/manuals/dgm/pdfs/1-24_Road%20User%20Cost%20Values%20for%202022%20to%202026.pdf)
 
 Built with AI assistance (Claude) for the model, code and write-up.
+
+---
+
+<a id="arabic"></a>
+<div dir="rtl" lang="ar">
+
+## ملخص بالعربية: كم شاحنًا للسيارات الكهربائية يحتاج موقع عام؟
+
+**[جرّب الحاسبة بالعربية](https://sabrydevops.github.io/ev-charger-sizing/#ar)** · **[شاهد الفيديو (بالإنجليزية)](https://youtu.be/gDE2nCkF3-w)**
+
+**في موقعنا النموذجي (80 سيارة يوميًا)، ستة شواحن هي الأقل تكلفة إذا كانت المدخلات صحيحة. لكننا نوصي بسبعة، لأن المدخلات غير مؤكدة، وتركيب عدد أقل من اللازم يكلّف أكثر بكثير من زيادة شاحن واحد.**
+
+### النموذج
+
+نختار عدد الشواحن الذي يحقق أقل تكلفة يومية: تكلفة الشواحن مضافًا إليها قيمة الوقت الذي يقضيه السائقون في الانتظار. تصل السيارات عشوائيًا بمعدل يتغير على مدار اليوم ويبلغ ذروته أول المساء. والقاعدة بسيطة: أضف شاحنًا آخر ما دامت قيمة الانتظار الذي يوفّره أكبر من تكلفته.
+
+### النتائج
+
+| عدد الشواحن | متوسط الانتظار (دقيقة) | التكلفة اليومية (دولار) | متوسط التكلفة الإضافية يوميًا عند عدم اليقين (دولار) |
+|---|---|---|---|
+| 5 | 3.5 | 345 | 428 |
+| **6** | 1.1 | **301 (الأقل)** | 129 |
+| **7** | 0.3 | 318 | **57 (الأقل)** |
+| 8 | 0.1 | 353 | 63 |
+
+التخطيط على أساس متوسط الطلب يعطي شاحنين فقط، مع انتظار يقارب أربع ساعات.
+
+### كيف اختبرنا النموذج
+
+- عند ثبات الطلب، تتطابق النتائج مع صيغة Erlang C الدقيقة بفارق لا يتجاوز 0.00003%.
+- تتفق محاكاة مستقلة على مدى 4,000 يوم مع النموذج ضمن فترة ثقة 95%، في الأحجام الخمسة التي اختبرناها.
+- الطلب ومدة الشحن هما الأكثر تأثيرًا: كل منهما ينقل العدد الأفضل بين أربعة وثمانية.
+
+### حدود النموذج
+
+الطلب ونمطه اليومي ومدة الشحن وتكلفة الشواحن أرقام توضيحية، وليست بيانات من موقع حقيقي. ولا يغادر السائقون الطابور في النموذج، ما يبالغ على الأرجح في تكلفة تركيب عدد أقل من اللازم.
+
+أُعدّ النموذج والكود والنص بمساعدة الذكاء الاصطناعي (Claude). التفاصيل الكاملة والمصادر في النص الإنجليزي أعلاه.
+
+</div>
