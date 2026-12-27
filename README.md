@@ -134,8 +134,6 @@ This takes a few minutes. It runs the known-case checks, then writes the results
 1. US Department of Energy, [Fact of the Week #1319](https://www.energy.gov/node/4835693)
 2. Delaware DOT, [Road User Cost Values for 2022 to 2026](https://deldot.gov/Publications/manuals/dgm/pdfs/1-24_Road%20User%20Cost%20Values%20for%202022%20to%202026.pdf)
 
-Built with AI assistance (Claude) for the model, code and write-up.
-
 ---
 
 <a id="arabic"></a>
@@ -172,6 +170,6 @@ Built with AI assistance (Claude) for the model, code and write-up.
 
 الطلب ونمطه اليومي ومدة الشحن وتكلفة الشواحن أرقام توضيحية، وليست بيانات من موقع حقيقي. ولا يغادر السائقون الطابور في النموذج، ما يبالغ على الأرجح في تكلفة تركيب عدد أقل من اللازم.
 
-أُعدّ النموذج والكود والنص بمساعدة الذكاء الاصطناعي (Claude). التفاصيل الكاملة والمصادر في النص الإنجليزي أعلاه.
+التفاصيل الكاملة والمصادر في النص الإنجليزي أعلاه.
 
 </div>

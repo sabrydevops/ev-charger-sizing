@@ -41,6 +41,3 @@ Use arrival data from a real site, let drivers leave long queues, and add charge
 
 # Built with
 Python, NumPy, Matplotlib
-
-# AI disclosure
-Claude (Anthropic) helped develop the model, code and write-up.
