@@ -1,5 +1,7 @@
 # How many EV chargers should a public site install?
 
+**[Watch the demo video](https://youtu.be/gDE2nCkF3-w)** · **[Try the live calculator](https://sabrydevops.github.io/ev-charger-sizing/)**
+
 **Answer for our example site (80 cars a day): 6 chargers cost least if the inputs are right. We recommend 7, because the inputs are uncertain and building too few costs far more than building one too many.**
 
 Too few chargers wastes drivers' time. Too many wastes money. This project puts both in dollars per day, finds the balance, and tests how far the answer can be trusted.
