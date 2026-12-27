@@ -12,28 +12,31 @@ body { margin:0; color:var(--ink); background:#fff; font:17px/1.6 system-ui,sans
 main, header > div, footer { max-width:960px; margin:0 auto; padding:0 20px; }
 header { background:#0e3d7e; color:#fff; padding:56px 0 48px; }
 h1 { font-size:clamp(2rem,6vw,3.4rem); line-height:1.1; margin:0 0 12px; letter-spacing:-.02em; }
+#lang { float:inline-end; margin-inline-start:16px; color:var(--ink); }
+.only-ar { display:none; } [lang=ar] .only-ar { display:block; color:var(--muted); font-size:.95rem; margin-top:8px; }
+[lang=ar] h1 { letter-spacing:0; }
 header p { font-size:1.2rem; max-width:640px; margin:0; }
 h2 { font-size:1.6rem; line-height:1.25; margin:56px 0 12px; }
 p, li { max-width:680px; }
 .tool { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:36px; background:var(--wash); border-radius:12px; padding:28px; }
 label { display:block; margin-bottom:18px; font-weight:600; }
-label output { float:right; color:var(--blue); font-variant-numeric:tabular-nums; }
+label output { float:inline-end; color:var(--blue); font-variant-numeric:tabular-nums; }
 input[type=range] { display:block; width:100%; height:28px; accent-color:var(--blue); }
 button { font:inherit; padding:8px 16px; border:1px solid #8a8a8a; border-radius:8px; background:#fff; cursor:pointer; }
 :focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
 .answer { margin:0; font-size:1.7rem; font-weight:700; line-height:1.25; }
 .detail { color:var(--muted); margin:4px 0 16px; }
 table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
-th { font-size:.85rem; color:var(--muted); text-align:left; font-weight:600; }
-th, td { padding:7px 8px 7px 0; border-bottom:1px solid var(--line); }
+th { font-size:.85rem; color:var(--muted); text-align:start; font-weight:600; }
+th, td { padding-block:7px; padding-inline:0 8px; border-bottom:1px solid var(--line); }
 .best td { font-weight:700; }
 .barcell { width:42%; }
 .bar { display:flex; gap:2px; height:16px; }
 .bar i { display:block; height:100%; }
 .a { background:var(--blue); } .b { background:var(--orange); }
 .key { font-size:.88rem; color:var(--muted); }
-.key i { display:inline-block; width:11px; height:11px; margin:0 5px 0 0; }
-.key i + i, .key span + i { margin-left:14px; }
+.key i { display:inline-block; width:11px; height:11px; margin-inline-end:5px; }
+.key span + i { margin-inline-start:14px; }
 figure { margin:28px 0; } img { width:100%; max-width:720px; height:auto; display:block; }
 .scroll { overflow-x:auto; }
 iframe { display:block; width:100%; max-width:720px; aspect-ratio:16/9; border:0; }
@@ -43,56 +46,57 @@ footer { color:var(--muted); padding-top:24px; padding-bottom:48px; font-size:.9
 </head>
 <body>
 <header><div>
-<h1>Seven chargers, not six</h1>
-<p>How many EV chargers should a public site install? Too few wastes drivers' time. Too many wastes money. This model finds the balance.</p>
+<button type="button" id="lang" lang="ar">العربية</button>
+<h1 data-ar="سبعة شواحن، لا ستة">Seven chargers, not six</h1>
+<p data-ar="كم شاحنًا للسيارات الكهربائية يحتاج موقع عام؟ العدد القليل يضيّع وقت السائقين، والعدد الزائد يهدر المال. هذا النموذج يحدد التوازن بينهما.">How many EV chargers should a public site install? Too few wastes drivers' time. Too many wastes money. This model finds the balance.</p>
 </div></header>
 <main>
-<h2>Try it with your own numbers</h2>
+<h2 data-ar="جرّبه بأرقامك">Try it with your own numbers</h2>
 <div class="tool">
 <form id="form">
-<label>Cars per day <output id="demand-out"></output><input type="range" id="demand" min="20" max="140" step="5" value="80"></label>
-<label>Average session <output id="session-out"></output><input type="range" id="session" min="16" max="60" step="2" value="32"></label>
-<label>Value of an hour of waiting <output id="value-out"></output><input type="range" id="value" min="5" max="60" step="0.05" value="27.15"></label>
-<label>Installed cost per charger <output id="capex-out"></output><input type="range" id="capex" min="40000" max="200000" step="5000" value="100000"></label>
-<button type="reset">Reset to our example</button>
+<label><span data-ar="عدد السيارات يوميًا">Cars per day</span> <output id="demand-out"></output><input type="range" id="demand" min="20" max="140" step="5" value="80"></label>
+<label><span data-ar="متوسط مدة الشحن">Average session</span> <output id="session-out"></output><input type="range" id="session" min="16" max="60" step="2" value="32"></label>
+<label><span data-ar="قيمة ساعة الانتظار">Value of an hour of waiting</span> <output id="value-out"></output><input type="range" id="value" min="5" max="60" step="0.05" value="27.15"></label>
+<label><span data-ar="تكلفة تركيب الشاحن الواحد">Installed cost per charger</span> <output id="capex-out"></output><input type="range" id="capex" min="40000" max="200000" step="5000" value="100000"></label>
+<button type="reset" data-ar="العودة إلى مثالنا">Reset to our example</button>
 </form>
 <div>
-<div aria-live="polite"><p class="answer" id="answer">Calculating…</p><p class="detail" id="detail"></p></div>
-<table><thead><tr><th>Chargers</th><th>Average wait</th><th>Cost/day</th><th class="barcell">Cost split</th></tr></thead><tbody id="rows"></tbody></table>
-<p class="key"><i class="a"></i><span>Chargers</span><i class="b"></i><span>Drivers' waiting time</span></p>
+<div aria-live="polite"><p class="answer" id="answer">…</p><p class="detail" id="detail"></p></div>
+<table><thead><tr><th data-ar="الشواحن">Chargers</th><th data-ar="متوسط الانتظار">Average wait</th><th data-ar="التكلفة/يوم">Cost/day</th><th class="barcell" data-ar="توزيع التكلفة">Cost split</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="key"><i class="a"></i><span data-ar="الشواحن">Chargers</span><i class="b"></i><span data-ar="وقت انتظار السائقين">Drivers' waiting time</span></p>
 </div>
 </div>
-<p class="key">Runs in your browser. Assumes our daily arrival pattern (early-evening peak), $3,000 upkeep per charger per year, a 10-year life and a 5% discount rate.</p>
+<p class="key" data-ar="تعمل الحاسبة داخل متصفحك. تفترض نمط الوصول اليومي لدينا (ذروة أول المساء)، وصيانة بقيمة 3,000 دولار لكل شاحن سنويًا، وعمرًا قدره 10 سنوات، ومعدل خصم 5%.">Runs in your browser. Assumes our daily arrival pattern (early-evening peak), $3,000 upkeep per charger per year, a 10-year life and a 5% discount rate.</p>
 
-<h2>Watch the 84-second summary</h2>
+<h2 data-ar="شاهد الملخص في 84 ثانية (بالإنجليزية)">Watch the 84-second summary</h2>
 <iframe src="https://www.youtube-nocookie.com/embed/gDE2nCkF3-w" title="Demo video: Seven Chargers, Not Six" loading="lazy" allowfullscreen></iframe>
-<p><a href="https://youtu.be/gDE2nCkF3-w">Watch on YouTube</a></p>
+<p><a href="https://youtu.be/gDE2nCkF3-w" data-ar="المشاهدة على يوتيوب">Watch on YouTube</a></p>
 
-<h2>Six is cheapest. Seven is safer.</h2>
-<p>For an example site with 80 cars a day, six chargers cost least if every input is right. But forecasts are uncertain, and building too few costs far more than building one too many.</p>
-<p>Across 5,000 scenarios, seven chargers had the lowest average penalty for being wrong: <strong>$57 a day, against $129 for six</strong>.</p>
-<figure><img src="figures/1_cost.png" alt="Bar chart of daily cost: 4 chargers $621, 5 $345, 6 $301, 7 $318, 8 $353, 9 $394." loading="lazy"></figure>
+<h2 data-ar="ستة هي الأرخص، وسبعة هي الأكثر أمانًا">Six is cheapest. Seven is safer.</h2>
+<p data-ar="في موقع نموذجي يستقبل 80 سيارة يوميًا، تكون ستة شواحن هي الأقل تكلفة إذا كانت كل المدخلات صحيحة. لكن التوقعات غير مؤكدة، وتركيب عدد أقل من اللازم يكلّف أكثر بكثير من زيادة شاحن واحد.">For an example site with 80 cars a day, six chargers cost least if every input is right. But forecasts are uncertain, and building too few costs far more than building one too many.</p>
+<p data-ar="عبر 5,000 سيناريو، حققت سبعة شواحن أقل متوسط لتكلفة الخطأ: <strong>57 دولارًا يوميًا، مقابل 129 دولارًا لستة شواحن</strong>.">Across 5,000 scenarios, seven chargers had the lowest average penalty for being wrong: <strong>$57 a day, against $129 for six</strong>.</p>
+<figure><img src="figures/1_cost.png" alt="Bar chart of daily cost: 4 chargers $621, 5 $345, 6 $301, 7 $318, 8 $353, 9 $394." loading="lazy"><figcaption class="only-ar" lang="ar">التكلفة اليومية بالدولار حسب عدد الشواحن: الأزرق للشواحن، والبرتقالي لوقت الانتظار. أقلها 301 دولار عند ستة شواحن.</figcaption></figure>
 
-<h2>Planning for the average fails</h2>
-<p>Average demand would suggest two chargers, with waits of nearly four hours. Drivers don't arrive evenly, and queues form in the early evening.</p>
-<figure><img src="figures/2_queue_by_hour.png" alt="Line chart of cars waiting by hour for 5, 6 and 7 chargers. All peak between 18:00 and 20:00." loading="lazy"></figure>
+<h2 data-ar="التخطيط على أساس المتوسط يفشل">Planning for the average fails</h2>
+<p data-ar="يشير متوسط الطلب إلى شاحنين فقط، مع انتظار يقارب أربع ساعات. فالسائقون لا يصلون بانتظام على مدار اليوم، والطوابير تتكوّن أول المساء.">Average demand would suggest two chargers, with waits of nearly four hours. Drivers don't arrive evenly, and queues form in the early evening.</p>
+<figure><img src="figures/2_queue_by_hour.png" alt="Line chart of cars waiting by hour for 5, 6 and 7 chargers. All peak between 18:00 and 20:00." loading="lazy"><figcaption class="only-ar" lang="ar">متوسط عدد السيارات المنتظرة في كل ساعة من اليوم، عند 5 و6 و7 شواحن.</figcaption></figure>
 
-<h2>How we tested it</h2>
+<h2 data-ar="كيف اختبرنا النموذج">How we tested it</h2>
 <ul>
-<li>With steady demand, the solver matches the exact Erlang C queueing formula to within 0.00003%.</li>
-<li>A separate car-by-car simulation of 4,000 days agrees within its 95% confidence interval at all five sizes tested.</li>
-<li>Six stays cheapest in our example when charging sessions vary less than the model assumes.</li>
+<li data-ar="عند ثبات الطلب، تتطابق نتائج النموذج مع صيغة Erlang C الدقيقة لطوابير الانتظار بفارق لا يتجاوز 0.00003%.">With steady demand, the solver matches the exact Erlang C queueing formula to within 0.00003%.</li>
+<li data-ar="تتفق محاكاة مستقلة لكل سيارة على مدى 4,000 يوم مع النموذج ضمن فترة ثقة 95%، في الأحجام الخمسة التي اختبرناها.">A separate car-by-car simulation of 4,000 days agrees within its 95% confidence interval at all five sizes tested.</li>
+<li data-ar="تبقى ستة شواحن الأقل تكلفة في مثالنا عندما يكون تفاوت مدد الشحن أقل مما يفترضه النموذج.">Six stays cheapest in our example when charging sessions vary less than the model assumes.</li>
 </ul>
-<figure><img src="figures/3_validation.png" alt="Waiting time from the solver and the simulation for 4 to 8 chargers. The points lie on the line." loading="lazy"></figure>
+<figure><img src="figures/3_validation.png" alt="Waiting time from the solver and the simulation for 4 to 8 chargers. The points lie on the line." loading="lazy"><figcaption class="only-ar" lang="ar">ساعات الانتظار يوميًا حسب عدد الشواحن: الخط للنموذج، والنقاط للمحاكاة.</figcaption></figure>
 
-<h2>What changes the answer</h2>
-<p>Demand and session length matter most: each moves the best number between four and eight. Doubling the installed cost leaves it at six.</p>
-<figure><img src="figures/4_decision_map.png" alt="Grid of the best number of chargers, from 3 at 40 cars a day to 10 at 140 cars a day." loading="lazy"></figure>
+<h2 data-ar="ما الذي يغيّر النتيجة">What changes the answer</h2>
+<p data-ar="الطلب ومدة الشحن هما الأكثر تأثيرًا: كل منهما ينقل العدد الأفضل بين أربعة وثمانية. أما مضاعفة تكلفة التركيب فتُبقيه عند ستة.">Demand and session length matter most: each moves the best number between four and eight. Doubling the installed cost leaves it at six.</p>
+<figure><img src="figures/4_decision_map.png" alt="Grid of the best number of chargers, from 3 at 40 cars a day to 10 at 140 cars a day." loading="lazy"><figcaption class="only-ar" lang="ar">العدد الأفضل من الشواحن حسب عدد السيارات يوميًا (أفقيًا) وقيمة ساعة الانتظار بالدولار (رأسيًا).</figcaption></figure>
 
-<h2>Limits</h2>
-<p>Demand, its daily pattern, session length and charger costs are illustrative, not data from a real site. Drivers in the model never give up and leave, which probably overstates the cost of building too few. Use local data before making a real decision.</p>
+<h2 data-ar="حدود النموذج">Limits</h2>
+<p data-ar="الطلب ونمطه اليومي ومدة الشحن وتكلفة الشواحن أرقام توضيحية، وليست بيانات من موقع حقيقي. ولا يغادر السائقون الطابور في النموذج، ما يبالغ على الأرجح في تكلفة تركيب عدد أقل من اللازم. استخدم بيانات محلية قبل اتخاذ قرار فعلي.">Demand, its daily pattern, session length and charger costs are illustrative, not data from a real site. Drivers in the model never give up and leave, which probably overstates the cost of building too few. Use local data before making a real decision.</p>
 </main>
-<footer>Built for the Global Mathematical Modeling &amp; Innovation Challenge, with AI assistance (Claude). The full method and Python code are in the project repository.</footer>
+<footer data-ar="أُعدّ لمسابقة Global Mathematical Modeling &amp; Innovation Challenge بمساعدة الذكاء الاصطناعي (Claude). المنهجية الكاملة وكود Python متاحان في مستودع المشروع.">Built for the Global Mathematical Modeling &amp; Innovation Challenge, with AI assistance (Claude). The full method and Python code are in the project repository.</footer>
 <script>
 // Same M(t)/M/c model as ev_chargers.py
 const RAW = [.5,.3,.2,.2,.3,.6,1.5,2.5,3.5,4,4.5,5.5,6.5,6.5,6,6.5,7.5,8.5,8.5,7.5,6,4.5,2.5,1.5];
@@ -162,28 +166,50 @@ function solveSite(demand, service, value, capex) {
 
 if (typeof document !== "undefined") {
   const $ = id => document.getElementById(id), money = x => "$" + Math.round(x).toLocaleString("en-US");
-  const minutes = m => m < 1 ? "under 1 min" : m < 90 ? m.toFixed(m < 10 ? 1 : 0) + " min" : (m / 60).toFixed(1) + " hours";
+  const T = {
+    en: { under: "under 1 min", min: " min", hours: " hours", over: "Overloaded: the queue keeps growing",
+      answer: c => `${c} charger${c > 1 ? "s cost" : " costs"} least`,
+      detail: (cost, wait) => `${cost} a day, average wait ${wait}. If your forecast is uncertain, consider one more.` },
+    ar: { under: "أقل من دقيقة", min: " دقيقة", hours: " ساعة", over: "حمل زائد: الطابور يستمر في النمو",
+      answer: c => `عدد الشواحن الأقل تكلفة: ${c}`,
+      detail: (cost, wait) => `${cost} يوميًا، ومتوسط الانتظار ${wait}. إذا كانت توقعاتك غير مؤكدة، ففكّر في إضافة شاحن آخر.` } };
+  let t = T.en;
+  const minutes = m => m < 1 ? t.under : m < 90 ? m.toFixed(m < 10 ? 1 : 0) + t.min : (m / 60).toFixed(1) + t.hours;
   let timer;
   const labels = () => {
     $("demand-out").value = $("demand").value;
-    $("session-out").value = $("session").value + " min";
+    $("session-out").value = $("session").value + t.min;
     $("value-out").value = "$" + (+$("value").value).toFixed(2);
     $("capex-out").value = money($("capex").value);
   };
   const update = () => {
     const { best, rows } = solveSite(+$("demand").value, $("session").value / 60, +$("value").value, +$("capex").value);
     const b = rows.find(r => r.c === best), top = Math.max(...rows.filter(r => isFinite(r.cost)).map(r => r.cost));
-    $("answer").textContent = `${best} charger${best > 1 ? "s" : ""} cost${best > 1 ? "" : "s"} least`;
-    $("detail").textContent = `${money(b.cost)} a day, average wait ${minutes(b.wait)}. If your forecast is uncertain, consider one more.`;
+    $("answer").textContent = t.answer(best);
+    $("detail").textContent = t.detail(money(b.cost), minutes(b.wait));
     $("rows").innerHTML = rows.map(r => `<tr class="${r.c === best ? "best" : ""}"><td>${r.c}</td>` + (isFinite(r.cost)
       ? `<td>${minutes(r.wait)}</td><td>${money(r.cost)}</td><td class="barcell"><div class="bar"><i class="a" style="width:${98 * r.chargers / top}%"></i><i class="b" style="width:${98 * r.waiting / top}%"></i></div></td>`
-      : `<td colspan="3">Overloaded: the queue keeps growing</td>`) + "</tr>").join("");
+      : `<td colspan="3">${t.over}</td>`) + "</tr>").join("");
   };
   const changed = () => { labels(); clearTimeout(timer); timer = setTimeout(update, 150); };
   $("form").addEventListener("input", changed);
   $("form").addEventListener("reset", () => setTimeout(changed));
-  labels();
-  setTimeout(update);
+  // Language: #ar in the address opens the Arabic version.
+  const texts = [...document.querySelectorAll("[data-ar]")].map(el => ({ el, en: el.innerHTML, ar: el.dataset.ar }));
+  const setLanguage = () => {
+    const lang = location.hash === "#ar" ? "ar" : "en", page = document.documentElement;
+    t = T[lang];
+    page.lang = lang;
+    page.dir = lang === "ar" ? "rtl" : "ltr";
+    for (const x of texts) x.el.innerHTML = x[lang];
+    $("lang").textContent = lang === "ar" ? "English" : "العربية";
+    $("lang").lang = lang === "ar" ? "en" : "ar";
+    labels();
+    setTimeout(update);
+  };
+  $("lang").addEventListener("click", () => { location.hash = location.hash === "#ar" ? "en" : "ar"; });
+  window.addEventListener("hashchange", setLanguage);
+  setLanguage();
 }
 </script>
 </body>
