@@ -2,7 +2,7 @@
 
 **[Watch the demo video](https://youtu.be/gDE2nCkF3-w)** · **[Try the live calculator](https://sabrydevops.github.io/ev-charger-sizing/)** · **[العربية](#arabic)**
 
-**Answer for our example site (80 cars a day): 6 chargers cost least if the inputs are right. We recommend 7, because the inputs are uncertain and building too few costs far more than building one too many.**
+**Answer for my example site (80 cars a day): 6 chargers cost least if the inputs are right. I recommend 7, because the inputs are uncertain and building too few costs far more than building one too many.**
 
 Too few chargers wastes drivers' time. Too many wastes money. This project puts both in dollars per day, finds the balance, and tests how far the answer can be trusted.
 
@@ -33,9 +33,9 @@ dPₙ/dt = λ(t)·Pₙ₋₁ + min(n+1, c)·μ·Pₙ₊₁ − (λ(t) + min(n, c
 W(c)   = ∫₀²⁴ Σₙ max(n − c, 0)·Pₙ(t) dt      [driver-hours/day]
 ```
 
-We integrate this until each day repeats the one before. The integral counts every hour spent by every waiting car, so it is total waiting time.
+I integrate this until each day repeats the one before. The integral counts every hour spent by every waiting car, so it is total waiting time.
 
-**Decision rule.** In our results, each added charger saves less waiting than the one before. So keep adding chargers while the next one's saving is worth more than it costs:
+**Decision rule.** In my results, each added charger saves less waiting than the one before. So keep adding chargers while the next one's saving is worth more than it costs:
 
 ```
 w · [W(c) − W(c+1)]  >  F
@@ -72,7 +72,7 @@ Queues form in the evening peak, which a daily average hides.
 ## 3. Validation
 
 1. **Known cases.** The Erlang C code matches textbook M/M/1 and M/M/2 answers.
-2. **Exact formula.** With flat demand, our solver matches Erlang C to within 0.00003%.
+2. **Exact formula.** With flat demand, my solver matches Erlang C to within 0.00003%.
 3. **Independent simulation.** A separate car-by-car simulation of 4,000 days uses none of the solver's equations. For 4 to 8 chargers, the solver's result falls inside the simulation's 95% confidence interval every time.
 4. **A different session-length assumption.** Real sessions probably vary less than the exponential distribution implies. With lognormal sessions (standard deviation half the mean), waiting falls by 17–27% but **6 chargers is still cheapest**.
 
@@ -94,7 +94,7 @@ Demand and session length matter most. At the 42-minute average the US Departmen
 
 ### When every input is uncertain
 
-We drew 5,000 random scenarios: 50–120 cars a day, 24–42 minute sessions, $15–55 per hour of waiting, and $60k–180k per charger, each uniform and independent. *Regret* is the extra daily cost compared with the best choice for that scenario.
+I drew 5,000 random scenarios: 50–120 cars a day, 24–42 minute sessions, $15–55 per hour of waiting, and $60k–180k per charger, each uniform and independent. *Regret* is the extra daily cost compared with the best choice for that scenario.
 
 | Chargers | Best in | Average regret/day | 95th-percentile regret/day |
 |---|---|---|---|
@@ -118,7 +118,7 @@ Six is the most frequent winner, but it loses badly when demand turns out high. 
 - Drivers never give up and leave. This overstates waiting at crowded sites, so the very high costs for too few chargers, and the advantage of 7 over 6, are probably overstated too. Lost customers are not counted.
 - More chargers do not attract more drivers, every day has the same pattern, and chargers never break down. Weekends, holidays and faults would favour more chargers.
 - Electricity prices, grid connection limits and charging revenue are left out.
-- The uncertainty ranges are our judgement. Different ranges would change the regret figures. Waiting times there are interpolated from a grid, with errors of up to 6% in 120 spot checks.
+- The uncertainty ranges are my judgement. Different ranges would change the regret figures. Waiting times there are interpolated from a grid, with errors of up to 6% in 120 spot checks.
 
 ## 7. Reproduce
 
@@ -143,11 +143,11 @@ This takes a few minutes. It runs the known-case checks, then writes the results
 
 **[جرّب الحاسبة بالعربية](https://sabrydevops.github.io/ev-charger-sizing/#ar)** · **[شاهد الفيديو (بالإنجليزية)](https://youtu.be/gDE2nCkF3-w)**
 
-**في موقعنا النموذجي (80 سيارة يوميًا)، ستة شواحن هي الأقل تكلفة إذا كانت المدخلات صحيحة. لكننا نوصي بسبعة، لأن المدخلات غير مؤكدة، وتركيب عدد أقل من اللازم يكلّف أكثر بكثير من زيادة شاحن واحد.**
+**في موقع نموذجي (80 سيارة يوميًا)، ستة شواحن هي الأقل تكلفة إذا كانت المدخلات صحيحة. لكنني أوصي بسبعة، لأن المدخلات غير مؤكدة، وتركيب عدد أقل من اللازم يكلّف أكثر بكثير من زيادة شاحن واحد.**
 
 ### النموذج
 
-نختار عدد الشواحن الذي يحقق أقل تكلفة يومية: تكلفة الشواحن مضافًا إليها قيمة الوقت الذي يقضيه السائقون في الانتظار. تصل السيارات عشوائيًا بمعدل يتغير على مدار اليوم ويبلغ ذروته أول المساء. والقاعدة بسيطة: أضف شاحنًا آخر ما دامت قيمة الانتظار الذي يوفّره أكبر من تكلفته.
+أختار عدد الشواحن الذي يحقق أقل تكلفة يومية: تكلفة الشواحن مضافًا إليها قيمة الوقت الذي يقضيه السائقون في الانتظار. تصل السيارات عشوائيًا بمعدل يتغير على مدار اليوم ويبلغ ذروته أول المساء. والقاعدة بسيطة: أضف شاحنًا آخر ما دامت قيمة الانتظار الذي يوفّره أكبر من تكلفته.
 
 ### النتائج
 
@@ -160,10 +160,10 @@ This takes a few minutes. It runs the known-case checks, then writes the results
 
 التخطيط على أساس متوسط الطلب يعطي شاحنين فقط، مع انتظار يقارب أربع ساعات.
 
-### كيف اختبرنا النموذج
+### كيف اختبرتُ النموذج
 
 - عند ثبات الطلب، تتطابق النتائج مع صيغة Erlang C الدقيقة بفارق لا يتجاوز 0.00003%.
-- تتفق محاكاة مستقلة على مدى 4,000 يوم مع النموذج ضمن فترة ثقة 95%، في الأحجام الخمسة التي اختبرناها.
+- تتفق محاكاة مستقلة على مدى 4,000 يوم مع النموذج ضمن فترة ثقة 95%، في الأحجام الخمسة التي اختبرتُها.
 - الطلب ومدة الشحن هما الأكثر تأثيرًا: كل منهما ينقل العدد الأفضل بين أربعة وثمانية.
 
 ### حدود النموذج

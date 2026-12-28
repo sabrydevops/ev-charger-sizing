@@ -140,7 +140,7 @@ footer { margin-top:80px; padding-block:24px 48px; border-top:1px solid var(--li
 <input type="number" id="capex" value="100000" min="40000" max="200000" step="any" required aria-describedby="capex-hint">
 <input type="range" id="capex-slider" aria-labelledby="capex-name" min="40000" max="200000" step="1000">
 <p class="hint" id="capex-hint"></p></div>
-<button type="reset" data-ar="العودة إلى مثالنا">Reset to our example</button>
+<button type="reset" data-ar="العودة إلى المثال">Reset to my example</button>
 </form>
 <div>
 <div aria-live="polite"><p class="answer" id="answer">…</p><p class="detail" id="detail"></p>
@@ -150,7 +150,7 @@ footer { margin-top:80px; padding-block:24px 48px; border-top:1px solid var(--li
 <table><thead><tr><th data-ar="الشواحن">Chargers</th><th data-ar="متوسط الانتظار">Average wait</th><th data-ar="95% ينتظرون أقل من">95% wait less than</th><th data-ar="التكلفة/يوم">Cost/day</th><th class="barcell" data-ar="توزيع التكلفة">Cost split</th></tr></thead><tbody id="rows"></tbody></table>
 <p class="key" id="split-key"><i class="a"></i><span data-ar="الشواحن">Chargers</span><i class="b"></i><span data-ar="وقت انتظار السائقين">Drivers' waiting time</span></p>
 <div class="compare"><h3 id="cmp-title"></h3><p id="cmp-now"></p><p id="cmp-more"></p>
-<p class="why" data-ar="<strong>لماذا يرجّح عنوان الصفحة سبعة؟</strong> في مثالنا (80 سيارة يوميًا)، ستة شواحن هي الأرخص إذا تحققت التوقعات. أما السبعة فتمنحك هامشًا إذا جاء الطلب أعلى، مقابل 17 دولارًا إضافية يوميًا."><strong>Why does the page title favour seven?</strong> In our example (80 cars a day), six is cheapest if the forecast holds. Seven gives you a margin if demand turns out higher, for $17 more a day.</p></div>
+<p class="why" data-ar="<strong>لماذا يرجّح عنوان الصفحة سبعة؟</strong> في المثال (80 سيارة يوميًا)، ستة شواحن هي الأرخص إذا تحققت التوقعات. أما السبعة فتمنحك هامشًا إذا جاء الطلب أعلى، مقابل 17 دولارًا إضافية يوميًا."><strong>Why does the page title favour seven?</strong> In my example (80 cars a day), six is cheapest if the forecast holds. Seven gives you a margin if demand turns out higher, for $17 more a day.</p></div>
 </div>
 </div>
 <p class="key note" data-ar="تعمل الحاسبة داخل متصفحك. نمط وصول السيارات خلال اليوم ثابت في النموذج (ذروة أول المساء) ولا يتغير مع مدخلاتك. وتفترض أيضًا صيانة بقيمة 3,000 دولار لكل شاحن سنويًا، وعمرًا قدره 10 سنوات، ومعدل خصم 5%. <strong>النتيجة تقدير أولي، وليست قرار تركيب نهائيًا.</strong> <a href='https://github.com/sabrydevops/ev-charger-sizing#readme'>المنهجية</a> · <a href='https://github.com/sabrydevops/ev-charger-sizing/blob/main/ev_chargers.py'>الكود</a>">Runs in your browser. The pattern of arrivals through the day is fixed (early-evening peak) and does not change with your inputs. Also assumes $3,000 upkeep per charger per year, a 10-year life and a 5% discount rate. <strong>Treat the result as a first estimate, not a final installation decision.</strong> <a href="https://github.com/sabrydevops/ev-charger-sizing#readme">Method</a> · <a href="https://github.com/sabrydevops/ev-charger-sizing/blob/main/ev_chargers.py">Code</a></p>
@@ -176,11 +176,11 @@ footer { margin-top:80px; padding-block:24px 48px; border-top:1px solid var(--li
 </section>
 
 <section class="finding">
-<div><h2 data-ar="كيف اختبرنا النموذج">How we tested it</h2>
+<div><h2 data-ar="كيف اختبرتُ النموذج">How I tested it</h2>
 <ul>
 <li data-ar="عند ثبات الطلب، تتطابق نتائج النموذج مع صيغة Erlang C الدقيقة لطوابير الانتظار بفارق لا يتجاوز 0.00003%.">With steady demand, the solver matches the exact Erlang C queueing formula to within 0.00003%.</li>
-<li data-ar="تتفق محاكاة مستقلة لكل سيارة على مدى 4,000 يوم مع النموذج ضمن فترة ثقة 95%، في الأحجام الخمسة التي اختبرناها.">A separate car-by-car simulation of 4,000 days agrees within its 95% confidence interval at all five sizes tested.</li>
-<li data-ar="تبقى ستة شواحن الأقل تكلفة في مثالنا عندما يكون تفاوت مدد الشحن أقل مما يفترضه النموذج.">Six stays cheapest in our example when charging sessions vary less than the model assumes.</li>
+<li data-ar="تتفق محاكاة مستقلة لكل سيارة على مدى 4,000 يوم مع النموذج ضمن فترة ثقة 95%، في الأحجام الخمسة التي اختبرتُها.">A separate car-by-car simulation of 4,000 days agrees within its 95% confidence interval at all five sizes tested.</li>
+<li data-ar="تبقى ستة شواحن الأقل تكلفة في المثال عندما يكون تفاوت مدد الشحن أقل مما يفترضه النموذج.">Six stays cheapest in my example when charging sessions vary less than the model assumes.</li>
 </ul></div>
 <figure><img src="figures/3_validation.png" alt="Waiting time from the solver and the simulation for 4 to 8 chargers. The points lie on the line." loading="lazy"><figcaption class="only-ar" lang="ar">ساعات الانتظار يوميًا حسب عدد الشواحن: الخط للنموذج، والنقاط للمحاكاة.</figcaption></figure>
 </section>
@@ -286,7 +286,7 @@ function solveSite(demand, service, value, capex) {
   return { best: c, rows, ok, at };
 }
 
-// "Long" is our judgement: over 15 minutes on average, or over an hour for 1 car in 20.
+// "Long" is my judgement: over 15 minutes on average, or over an hour for 1 car in 20.
 function isLong(r) { return r.wait > 15 || r.p95 > 60; }
 
 if (typeof document !== "undefined") {
